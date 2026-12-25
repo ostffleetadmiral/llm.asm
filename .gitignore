@@ -10,6 +10,7 @@
 *.r1m
 *.sqlite*
 build/
+build-*/
 00-engine/bin/
 runs/
 models/
@@ -18,3 +19,11 @@ checkpoints/
 .venv/
 __pycache__/
 *.log
+
+# Donor/reference trees stay local; only probe work-product is tracked.
+# (T-Dongle-S3 is an embedded git repo — probe lives beside it, not inside.)
+.donor/*
+!.donor/T-Dongle-S3-probe/
+
+# 08-lfm2 GPU capture fixtures are test inputs, not build output
+!08-lfm2/gpu_cap/*.bin
